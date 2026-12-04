@@ -15,19 +15,19 @@ module.exports = async (req, res) => {
     });
   }
 
-  // Pacotes e preços definidos no servidor
+  // Pacotes e preços atualizados
   const pacotes = {
     "4h": {
-      titulo: "Faxina promocional - 4 horas",
-      valor: 149.90
+      titulo: "Faxina de 4 horas - até 50 m²",
+      valor: 200.80
     },
     "6h": {
-      titulo: "Faxina - 6 horas",
-      valor: 340.00
+      titulo: "Faxina de 6 horas - até 80 m²",
+      valor: 301.20
     },
     "8h": {
-      titulo: "Faxina - 8 horas",
-      valor: 440.00
+      titulo: "Faxina de 8 horas - até 120 m²",
+      valor: 401.60
     }
   };
 
@@ -47,7 +47,7 @@ module.exports = async (req, res) => {
       });
     }
 
-    // Credencial configurada nas variáveis de ambiente da Vercel
+    // Credencial configurada no Vercel
     const token = (process.env.MP_ACCESS_TOKEN || "").trim();
 
     if (!token) {
@@ -58,7 +58,7 @@ module.exports = async (req, res) => {
       });
     }
 
-    // Cria a preferência de pagamento no Mercado Pago
+    // Cria a preferência de pagamento
     const resposta = await fetch(
       "https://api.mercadopago.com/checkout/preferences",
       {
@@ -78,14 +78,12 @@ module.exports = async (req, res) => {
             }
           ],
 
-          // Página para onde o cliente retorna após o checkout
           back_urls: {
             success: "https://site-diarista.vercel.app/pagamento-sucesso.html",
             failure: "https://site-diarista.vercel.app/servicos.html",
             pending: "https://site-diarista.vercel.app/servicos.html"
           },
 
-          // Retorno automático quando o pagamento for aprovado
           auto_return: "approved"
         })
       }
